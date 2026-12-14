@@ -24,12 +24,12 @@
 
 ### Sunucuya
 
-Elle bir şey yapman gerekmez. `provision-server.sh` bu repoyu kendi bilgisayarına indirir, `.git` olmadan SSH üzerinden sunucunun `/root/.dotfiles` klasörüne kopyalar ve `install.sh`'yi çalıştırır. Repo gizli kalır ve sunucuya hiçbir GitHub anahtarı ya da token konmaz.
+Elle bir şey yapman gerekmez. `provision-server.sh` bu repoyu kendi bilgisayarına indirir, `.git` olmadan SSH üzerinden sunucunun `/root/.dotfiles` klasörüne kopyalar ve `install.sh`'yi çalıştırır. Sunucuya git kurmak ya da GitHub anahtarı koymak gerekmez.
 
 ### Kendi bilgisayarına
 
 ```bash
-git clone git@github.com:umityatarkalkmaz/dotfiles.git ~/dotfiles
+git clone https://github.com/umityatarkalkmaz/dotfiles.git ~/dotfiles
 ~/dotfiles/install.sh
 source ~/.bashrc
 ```
