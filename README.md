@@ -18,13 +18,13 @@
 | `cls` | Ekranı temizler, `fastfetch` çalıştırır |
 | `rcc` | `reload` + `cls` |
 
-`up` için `sudo`, `cls` için `fastfetch` gerekir. Sunucularda ikisini de `provision-server` reposundaki `post-install.sh` kurar. Root olarak `sudo` şifre sormadan çalışır, yani `up` sunucuda da aynen çalışır.
+`up` için `sudo`, `cls` için `fastfetch` gerekir. Sunucularda ikisini de `provision-server` reposundaki `post-install.sh` kurar. `up` sudo şifreni sorar.
 
 ## Kurulum
 
 ### Sunucuya
 
-Elle bir şey yapman gerekmez. `provision-server.sh` bu repoyu kendi bilgisayarına indirir, `.git` olmadan SSH üzerinden sunucunun `/root/.dotfiles` klasörüne kopyalar ve `install.sh`'yi çalıştırır. Sunucuya git kurmak ya da GitHub anahtarı koymak gerekmez.
+Elle bir şey yapman gerekmez. `provision-server.sh` bu repoyu kendi bilgisayarına indirir, `.git` olmadan SSH üzerinden yönetici kullanıcının `~/.dotfiles` klasörüne kopyalar ve `install.sh`'yi çalıştırır. Sunucuya git kurmak ya da GitHub anahtarı koymak gerekmez.
 
 ### Kendi bilgisayarına
 
@@ -38,7 +38,7 @@ source ~/.bashrc
 
 - `~/.bash_aliases` zaten aynıysa dokunmaz.
 - Farklıysa eskisini `~/.bash_aliases.bak.<tarih>` olarak yedekler.
-- `~/.bashrc` zaten `.bash_aliases`'ı yüklüyorsa ona satır eklemez. Debian'da normal kullanıcıda bu satır hazır gelir, root'ta gelmez.
+- `~/.bashrc` zaten `.bash_aliases`'ı yüklüyorsa ona satır eklemez. Debian'da normal kullanıcıda bu satır hazır gelir.
 
 ## Alias eklemek
 
@@ -51,5 +51,5 @@ Kurulu bir sunucuyu güncellemek için kendi bilgisayarından (örnek: `conan`):
 
 ```bash
 git -C ~/dotfiles pull
-tar -C ~/dotfiles --exclude=.git -czf - . | ssh conan 'rm -rf /root/.dotfiles && mkdir -m 700 /root/.dotfiles && tar -xzf - -C /root/.dotfiles && bash /root/.dotfiles/install.sh'
+tar -C ~/dotfiles --exclude=.git -czf - . | ssh conan 'rm -rf ~/.dotfiles && mkdir -m 700 ~/.dotfiles && tar -xzf - -C ~/.dotfiles && bash ~/.dotfiles/install.sh'
 ```
